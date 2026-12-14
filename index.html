@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1769aa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ReduxFoto">
+  <link rel="apple-touch-icon" href="./icons/reduxfoto.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>ReduxFoto — Redimensionar imagens</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="logo" aria-hidden="true">R</div>
+      <div><h1>ReduxFoto</h1><p>Redimensione. Comprima. Compartilhe.</p></div>
+      <span class="privacy">Local</span>
+    </header>
+
+    <section class="panel">
+      <h2>Suas imagens</h2>
+      <p class="muted">Selecione uma ou várias imagens. O processamento acontece neste dispositivo.</p>
+      <label class="pick-button" for="fileInput">＋ Selecionar imagens</label>
+      <input id="fileInput" type="file" accept="image/*" multiple>
+      <div id="fileSummary" class="file-summary">Nenhuma imagem selecionada</div>
+      <div id="previewGrid" class="preview-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Dimensões</h2>
+      <div class="fields">
+        <label>Largura (px)<input id="widthInput" type="number" min="1" max="12000" placeholder="Ex.: 1600"></label>
+        <label>Altura (px)<input id="heightInput" type="number" min="1" max="12000" placeholder="Ex.: 1200"></label>
+      </div>
+      <label class="switch-line"><input id="ratioInput" type="checkbox" checked> Manter proporção</label>
+      <label class="switch-line"><input id="allInput" type="checkbox" checked> Aplicar a todas as imagens</label>
+      <h2 class="subhead">Exportação</h2>
+      <div class="fields">
+        <label>Formato
+          <select id="formatInput"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+        </label>
+        <label>Qualidade JPEG <output id="qualityValue">85%</output>
+          <input id="qualityInput" type="range" min="10" max="100" value="85">
+        </label>
+      </div>
+      <button id="processButton" class="primary" disabled>Redimensionar e preparar arquivos</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="results" class="results"></div>
+    </section>
+    <footer>ReduxFoto · As imagens permanecem no seu dispositivo enquanto você usa esta página.</footer>
+  </main>
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
